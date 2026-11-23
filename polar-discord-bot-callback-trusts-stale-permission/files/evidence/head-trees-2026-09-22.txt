@@ -1,0 +1,45 @@
+Authorize_test_non_member_is_refused  (succeeded)
+    service.assert_organization_permission
+    SQL  SELECT user_organizations.organization_id FROM user_organizations JOIN organizations ON us
+    exception_handlers.polar_exception_handler
+
+Authorize_test_organization_member_is_sent_to_discord  (succeeded)
+    service.assert_organization_permission
+    SQL  SELECT user_organizations.organization_id FROM user_organizations JOIN organizations ON us
+
+Callback_test_connecting_the_same_guild_twice_keeps_one_row  (succeeded)
+    service.assert_organization_permission
+    SQL  SELECT user_organizations.organization_id FROM user_organizations JOIN organizations ON us
+    endpoints.get_decoded_token_state
+    DiscordGuildConnectionRepository.create_if_absent
+    SQL  INSERT INTO discord_guild_connections (organization_id, guild_id, user_id, id, created_at)
+    http.add_query_parameters
+    endpoints.get_decoded_token_state
+    DiscordGuildConnectionRepository.create_if_absent
+    SQL  INSERT INTO discord_guild_connections (organization_id, guild_id, user_id, id, created_at)
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_member_removed_after_authorize_cannot_finish  (failed)
+    service.assert_organization_permission
+    SQL  SELECT user_organizations.organization_id FROM user_organizations JOIN organizations ON us
+    SQL  DELETE FROM user_organizations
+    endpoints.get_decoded_token_state
+    DiscordGuildConnectionRepository.create_if_absent
+    SQL  INSERT INTO discord_guild_connections (organization_id, guild_id, user_id, id, created_at)
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_records_the_guild_for_the_organization  (succeeded)
+    service.assert_organization_permission
+    SQL  SELECT user_organizations.organization_id FROM user_organizations JOIN organizations ON us
+    endpoints.get_decoded_token_state
+    DiscordGuildConnectionRepository.create_if_absent
+    SQL  INSERT INTO discord_guild_connections (organization_id, guild_id, user_id, id, created_at)
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_state_minted_before_the_change_still_completes  (failed)
+    endpoints.get_decoded_token_state
+    operational_errors.handle_operational_error
+

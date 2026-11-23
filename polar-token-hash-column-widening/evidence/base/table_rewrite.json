@@ -1,0 +1,6 @@
+{
+  "column_type": "character(64)",
+  "rewritten": false,
+  "rows": 200000,
+  "concurrent_read_wait_seconds": 0.001
+}

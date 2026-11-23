@@ -1,0 +1,315 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- /home/ubuntu/work/polar-14577-head/server/.venv/bin/python
+rootdir: /home/ubuntu/work/polar-14577-head/server
+configfile: pyproject.toml
+plugins: appmap-3.0.1, split-0.11.0, mock-3.15.1, anyio-4.14.2, respx-0.23.1, sugar-1.1.1, asyncio-1.4.0, xdist-3.8.0, cov-7.1.0, recording-0.13.4, logfire-4.40.0, locust-2.46.4
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_organization_member_is_sent_to_discord[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] PASSED [ 16%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_non_member_is_refused[AuthSubjectFixture(subject='user_second', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] PASSED [ 33%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_records_the_guild_for_the_organization[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] PASSED [ 50%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_connecting_the_same_guild_twice_keeps_one_row[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] PASSED [ 66%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_state_minted_before_the_change_still_completes[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [ 83%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ TestBotCallback.test_state_minted_before_the_change_still_completes[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotCallback object at 0x755233d0e780>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x755233986ea0>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x755232ba6ea0>
+user = User(id=UUID('f6612778-7004-4d66-a77c-9102c8e9b130'))
+organization = Organization(id=UUID('61910824-0d4d-41a1-a1f0-151aa077ba1c'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x755232ba7950>
+
+    @pytest.mark.auth
+    async def test_state_minted_before_the_change_still_completes(
+        self,
+        mocker: MockerFixture,
+        client: AsyncClient,
+        user: User,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        mock_discord_token_exchange(mocker)
+        state = jwt.encode(
+            data={"auth_type": "bot", "user_id": str(user.id), "return_to": RETURN_TO},
+            secret=settings.SECRET,
+            type="discord_oauth",
+        )
+    
+>       response = await client.get(
+            "/v1/integrations/discord/bot/callback",
+            params={"state": state, "code": "discord-code"},
+        )
+
+tests/integrations/discord/test_bot_connection_probe.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.14/site-packages/httpx/_client.py:1768: in get
+    return await self.request(
+tests/fixtures/base.py:40: in request
+    return await super().request(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx/_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx/_client.py:1629: in send
+    response = await self._send_handling_auth(
+.venv/lib/python3.14/site-packages/httpx/_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+.venv/lib/python3.14/site-packages/httpx/_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx/_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx/_transports/asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:481: in _sentry_patched_asgi_app
+    return await middleware(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/asgi.py:194: in _run_asgi3
+    return await self._run_app(scope, receive, send, asgi_version=3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/asgi.py:383: in _run_app
+    raise exc from None
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/asgi.py:371: in _run_app
+    return await self.app(
+.venv/lib/python3.14/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.14/site-packages/opentelemetry/instrumentation/asgi/__init__.py:806: in __call__
+    await self.app(scope, otel_receive, otel_send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.14/site-packages/opentelemetry/instrumentation/fastapi/__init__.py:305: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/kit/versioning.py:228: in __call__
+    await self.app(scope, receive, send_wrapper)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/kit/cors.py:55: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/middlewares.py:291: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/middlewares.py:73: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/middlewares.py:176: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/middlewares.py:251: in __call__
+    await self.app(scope, receive, send_wrapper)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/middlewares.py:316: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:364: in _sentry_exceptionmiddleware_call
+    await old_call(self, scope, receive, send)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/starlette.py:197: in _create_span_call
+    return await old_call(app, scope, receive, send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2734: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1780: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2789: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1791: in _handle_selected
+    await route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1780: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2789: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1800: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1279: in handle
+    await app(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:158: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:144: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+polar/kit/routing.py:44: in transactional_route_handler
+    return await route_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/fastapi.py:196: in _sentry_app
+    return await _wrap_async_handler(old_app, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/sentry_sdk/integrations/fastapi.py:136: in _wrap_async_handler
+    return await handler(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/fastapi/routing.py:706: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.14/site-packages/logfire/_internal/integrations/fastapi.py:148: in patched_run_endpoint_function
+    return await instrumentation.run_endpoint_function(
+.venv/lib/python3.14/site-packages/logfire/_internal/integrations/fastapi.py:305: in run_endpoint_function
+    return await original
+           ^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/fastapi/routing.py:352: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polar/kit/routing.py:25: in wrapped_endpoint
+    response = await endpoint(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+auth_subject = <polar.auth.models.AuthSubject object at 0x755232ba7a80>
+request = <starlette.requests.Request object at 0x755231711490>
+state = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRoX3R5cGUiOiJib3QiLCJ1c2VyX2lkIjoiZjY2MTI3NzgtNzAwNC00ZDY2LWE3N2MtOTEwMmM4...b2FyZC9iZW5lZml0cyIsInR5cGUiOiJkaXNjb3JkX29hdXRoIiwiZXhwIjoxNzkwMDk2ODc4fQ.d7_zA2yCft-pJA35SRW-ve_1waXLsMl4oSSu8Cztb_Y'
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x755232ba68b0>
+code = 'discord-code', code_verifier = None, error = None
+
+    @router.get("/bot/callback", name="integrations.discord.bot_callback")
+    async def discord_bot_callback(
+        auth_subject: AuthorizeWebUserWrite,
+        request: Request,
+        state: str,
+        session: AsyncSession = Depends(get_db_session),
+        code: str | None = None,
+        code_verifier: str | None = None,
+        error: str | None = None,
+    ) -> RedirectResponse:
+        decoded_state = get_decoded_token_state(state)
+        return_to = decoded_state["return_to"]
+        if code is None or error is not None:
+            redirect_url = get_safe_return_url(
+                add_query_parameters(
+                    return_to, error=error or "Failed to authorize Discord bot."
+                )
+            )
+            return RedirectResponse(redirect_url, 303)
+    
+        try:
+            access_token = await oauth.bot_client.get_access_token(
+                code, str(request.url_for("integrations.discord.bot_callback"))
+            )
+        except GetAccessTokenError as e:
+            redirect_url = get_safe_return_url(
+                add_query_parameters(
+                    return_to, error="Failed to get access token. Please try again later."
+                )
+            )
+            log.error("Failed to get Discord bot access token", error=str(e))
+            return RedirectResponse(redirect_url, 303)
+    
+        user_id = UUID(decoded_state["user_id"])
+        if user_id != auth_subject.subject.id or decoded_state["auth_type"] != "bot":
+            raise Unauthorized()
+    
+        guild_id = access_token["guild"]["id"]
+    
+        repository = DiscordGuildConnectionRepository.from_session(session)
+        await repository.create_if_absent(
+>           UUID(decoded_state["organization_id"]), guild_id, auth_subject.subject.id
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       KeyError: 'organization_id'
+
+polar/integrations/discord/endpoints.py:136: KeyError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-head/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-head/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+_ TestBotCallback.test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotCallback object at 0x755233d0e650>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x755232bd3410>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7552317a57f0>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x755232bd1b50>
+organization = Organization(id=UUID('e23d6eab-f49b-47e3-9c49-aedb0a87694e'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7552317a5b50>
+
+    @pytest.mark.auth
+    async def test_member_removed_after_authorize_cannot_finish(
+        self,
+        mocker: MockerFixture,
+        client: AsyncClient,
+        session: AsyncSession,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        mock_discord_token_exchange(mocker)
+        authorize = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+        state = state_from_redirect(authorize.headers["location"])
+    
+        await session.delete(user_organization)
+        await session.flush()
+    
+        response = await client.get(
+            "/v1/integrations/discord/bot/callback",
+            params={"state": state, "code": "discord-code"},
+        )
+    
+        rows = await guild_rows(session, organization.id)
+>       assert rows == []
+E       AssertionError: assert [DiscordGuild...e29ce96b5f'))] == []
+E         
+E         Left contains one more item: DiscordGuildConnection(id=UUID('cb609c73-8a6d-4bd4-ac84-2ce29ce96b5f'))
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     DiscordGuildConnection(id=UUID('cb609c73-8a6d-4bd4-ac84-2ce29ce96b5f')),
+E         + ]
+
+tests/integrations/discord/test_bot_connection_probe.py:183: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-head/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-head/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+=========================== short test summary info ============================
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_state_minted_before_the_change_still_completes[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+========================= 2 failed, 4 passed in 3.36s ==========================

@@ -1,0 +1,6 @@
+# HEAD 75e7d39, uvicorn polar.app:app as POLAR_ENV=development against PostgreSQL polar-pg:5433 (alembic upgrade head applied, last: d38387d01757 add discord_guild_connections)
+GET /healthz
+HTTP/1.1 200 OK
+GET /v1/integrations/discord/bot/authorize?return_to=/x&organization_id=00000000-0000-0000-0000-000000000000 (anonymous)
+HTTP/1.1 401 Unauthorized
+{"error":"Unauthorized","detail":"Unauthorized"}

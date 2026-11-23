@@ -1,0 +1,26 @@
+Authorize_test_non_member_is_refused  (failed)
+
+Authorize_test_organization_member_is_sent_to_discord  (failed)
+
+Callback_test_connecting_the_same_guild_twice_keeps_one_row  (failed)
+    endpoints.get_decoded_token_state
+    http.add_query_parameters
+    endpoints.get_decoded_token_state
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_member_removed_after_authorize_cannot_finish  (failed)
+    SQL  DELETE FROM user_organizations
+    endpoints.get_decoded_token_state
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_records_the_guild_for_the_organization  (failed)
+    endpoints.get_decoded_token_state
+    http.add_query_parameters
+    SQL  SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, disc
+
+Callback_test_state_minted_before_the_change_still_completes  (succeeded)
+    endpoints.get_decoded_token_state
+    http.add_query_parameters
+

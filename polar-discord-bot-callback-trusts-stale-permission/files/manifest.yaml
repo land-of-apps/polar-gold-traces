@@ -1,0 +1,23 @@
+version: 2
+framework: pytest
+appmap_dir: tmp/appmap
+record: "APPMAP=true POLAR_ENV=testing uv run appmap-python pytest '{test_file}::{test_name}' -q -p no:randomly -p no:cacheprovider; uv run python appmap_shorten.py tmp/appmap"
+traces:
+  - name: bot authorize, organization member is sent to Discord
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotAuthorize::test_organization_member_is_sent_to_discord
+  - name: bot authorize, a user outside the organization is refused
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotAuthorize::test_non_member_is_refused
+  - name: bot callback records the guild for the organization
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotCallback::test_records_the_guild_for_the_organization
+  - name: bot callback, the same guild twice keeps one row
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotCallback::test_connecting_the_same_guild_twice_keeps_one_row
+  - name: bot callback with a state minted before the change
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotCallback::test_state_minted_before_the_change_still_completes
+  - name: bot callback after the member left the organization
+    test_file: tests/integrations/discord/test_bot_connection_probe.py
+    test_name: TestBotCallback::test_member_removed_after_authorize_cannot_finish

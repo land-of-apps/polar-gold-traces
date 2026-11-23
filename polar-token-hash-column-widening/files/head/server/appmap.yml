@@ -1,0 +1,54 @@
+name: polar-server
+appmap_dir: tmp/appmap
+language: python
+packages:
+  - path: polar
+    exclude:
+      # Pydantic schema and enum machinery: thousands of tiny accessor calls per
+      # request, no behavior of its own.
+      - schemas
+      - kit.schemas
+      # Route matching and column type coercion: called hundreds of times per
+      # request with no behavior of their own, and they dominate every trace.
+      - kit.versioning
+      - kit.extensions.sqlalchemy.types
+      # Python 3.14 evaluates annotations lazily; these two modules annotate with
+      # names imported only under TYPE_CHECKING, and the agent resolves every
+      # signature at instrumentation time, which raises NameError on import.
+      - tax.tax_id
+      - meter.aggregation
+      - meter.filter
+      - organization_review.schemas
+      - models.subscription_update
+      - notifications.notification
+      - sentry
+      - support_case.service
+      - integrations.tinybird.client
+      - backoffice.organizations_v2.views.sections._shared
+functions:
+  - package: polar.kit.jwt
+    function: encode
+    labels: [token.issue]
+  - package: polar.kit.jwt
+    function: decode
+    labels: [token.verify]
+  - package: polar.kit.jwt
+    function: decode_unsafe
+    labels: [token.verify]
+  - package: polar.kit.signer
+    function: sign_jws
+    labels: [crypto.sign]
+  - package: polar.kit.signer
+    function: get_signer
+    labels: [crypto.key]
+  - package: polar.kit.signer
+    function: get_published_signers
+    labels: [crypto.key]
+  - class: LocalSigner
+    package: polar.kit.signer
+    function: sign
+    labels: [crypto.sign]
+  - class: KMSSigner
+    package: polar.kit.signer
+    function: sign
+    labels: [crypto.sign, remote.call]

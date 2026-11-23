@@ -1,0 +1,4 @@
+{
+  "column_width": 80,
+  "rollback_error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.StringDataRightTruncationError'>: value too long for type character(64)\n[SQL: ALTER TABLE user_sessions ALTER COLUMN token TYPE CHAR(64) ]\n(Background on this error at: https://sqlalche.me/e/20/dbapi)"
+}

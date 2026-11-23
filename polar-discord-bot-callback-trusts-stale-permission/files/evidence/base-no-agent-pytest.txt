@@ -1,0 +1,225 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- /home/ubuntu/work/polar-14577-base/server/.venv/bin/python
+rootdir: /home/ubuntu/work/polar-14577-base/server
+configfile: pyproject.toml
+plugins: appmap-3.0.1, split-0.11.0, mock-3.15.1, anyio-4.14.2, respx-0.23.1, sugar-1.1.1, asyncio-1.4.0, xdist-3.8.0, cov-7.1.0, recording-0.13.4, logfire-4.40.0, locust-2.46.4
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_organization_member_is_sent_to_discord[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [ 16%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_non_member_is_refused[AuthSubjectFixture(subject='user_second', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [ 33%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_records_the_guild_for_the_organization[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [ 50%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_connecting_the_same_guild_twice_keeps_one_row[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [ 66%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_state_minted_before_the_change_still_completes[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] PASSED [ 83%]
+tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ TestBotAuthorize.test_organization_member_is_sent_to_discord[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotAuthorize object at 0x7bbafdd0f390>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7bbafce54050>
+organization = Organization(id=UUID('285dbd0b-5e7b-4e61-b4d0-21a2553c5dd5'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7bbafce542f0>
+
+    @pytest.mark.auth
+    async def test_organization_member_is_sent_to_discord(
+        self,
+        client: AsyncClient,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        response = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+    
+        assert response.status_code == 303
+        location = response.headers["location"]
+        assert location.startswith("https://discord.com/")
+        state = jwt.decode(
+            token=state_from_redirect(location),
+            secret=settings.SECRET,
+            type="discord_oauth",
+        )
+>       assert state["organization_id"] == str(organization.id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'organization_id'
+
+tests/integrations/discord/test_bot_connection_probe.py:63: KeyError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+_ TestBotAuthorize.test_non_member_is_refused[AuthSubjectFixture(subject='user_second', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotAuthorize object at 0x7bbafdd0f9d0>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7bbafc45dbd0>
+organization = Organization(id=UUID('43fea05c-524e-4baa-b6d2-204ac71dc583'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7bbafc45de50>
+
+    @pytest.mark.auth(AuthSubjectFixture(subject="user_second"))
+    async def test_non_member_is_refused(
+        self,
+        client: AsyncClient,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        response = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+    
+>       assert response.status_code == 403
+E       assert 303 == 403
+E        +  where 303 = <Response [303 See Other]>.status_code
+
+tests/integrations/discord/test_bot_connection_probe.py:77: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+_ TestBotCallback.test_records_the_guild_for_the_organization[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotCallback object at 0x7bbafdd0fc50>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7bbafc45ccd0>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7bbafc358cd0>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7bbafc358910>
+organization = Organization(id=UUID('fc640aaa-e220-42c9-9e59-6c9a7b336a79'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7bbafc358f50>
+
+    @pytest.mark.auth
+    async def test_records_the_guild_for_the_organization(
+        self,
+        mocker: MockerFixture,
+        client: AsyncClient,
+        session: AsyncSession,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        mock_discord_token_exchange(mocker)
+        authorize = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+        state = state_from_redirect(authorize.headers["location"])
+    
+        response = await client.get(
+            "/v1/integrations/discord/bot/callback",
+            params={"state": state, "code": "discord-code"},
+        )
+    
+        assert response.status_code == 303
+        assert f"guild_id={GUILD_ID}" in response.headers["location"]
+        rows = await guild_rows(session, organization.id)
+>       assert [row.guild_id for row in rows] == [GUILD_ID]
+E       AssertionError: assert [] == ['778901234567890123']
+E         
+E         Right contains one more item: '778901234567890123'
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     '778901234567890123',
+E         - ]
+
+tests/integrations/discord/test_bot_connection_probe.py:106: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+_ TestBotCallback.test_connecting_the_same_guild_twice_keeps_one_row[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotCallback object at 0x7bbafdd0fd90>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7bbafceb7820>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7bbafc219940>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7bbafc2189d0>
+organization = Organization(id=UUID('91a46f8a-281c-4db0-bf10-6f6489d19da5'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7bbafc219a70>
+
+    @pytest.mark.auth
+    async def test_connecting_the_same_guild_twice_keeps_one_row(
+        self,
+        mocker: MockerFixture,
+        client: AsyncClient,
+        session: AsyncSession,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        mock_discord_token_exchange(mocker)
+        authorize = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+        state = state_from_redirect(authorize.headers["location"])
+    
+        for _ in range(2):
+            response = await client.get(
+                "/v1/integrations/discord/bot/callback",
+                params={"state": state, "code": "discord-code"},
+            )
+            assert response.status_code == 303
+    
+        rows = await guild_rows(session, organization.id)
+>       assert len(rows) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/integrations/discord/test_bot_connection_probe.py:132: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+_ TestBotCallback.test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})] _
+
+self = <tests.integrations.discord.test_bot_connection_probe.TestBotCallback object at 0x7bbafdd3e650>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7bbafc279250>
+client = <tests.fixtures.base.IsolatedSessionTestClient object at 0x7bbafc27b650>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7bbafc27a450>
+organization = Organization(id=UUID('aac8c837-e984-4a4f-b34f-c5705159dd3f'))
+user_organization = <polar.models.user_organization.UserOrganization object at 0x7bbafc27b9b0>
+
+    @pytest.mark.auth
+    async def test_member_removed_after_authorize_cannot_finish(
+        self,
+        mocker: MockerFixture,
+        client: AsyncClient,
+        session: AsyncSession,
+        organization: Organization,
+        user_organization: UserOrganization,
+    ) -> None:
+        mock_discord_token_exchange(mocker)
+        authorize = await client.get(
+            "/v1/integrations/discord/bot/authorize",
+            params={"return_to": RETURN_TO, "organization_id": str(organization.id)},
+        )
+        state = state_from_redirect(authorize.headers["location"])
+    
+        await session.delete(user_organization)
+        await session.flush()
+    
+        response = await client.get(
+            "/v1/integrations/discord/bot/callback",
+            params={"state": state, "code": "discord-code"},
+        )
+    
+        rows = await guild_rows(session, organization.id)
+        assert rows == []
+>       assert response.status_code in (401, 403)
+E       assert 303 in (401, 403)
+E        +  where 303 = <Response [303 See Other]>.status_code
+
+tests/integrations/discord/test_bot_connection_probe.py:184: AssertionError
+----------------------------- Captured stderr call -----------------------------
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+/home/ubuntu/work/polar-14577-base/server/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+=========================== short test summary info ============================
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_organization_member_is_sent_to_discord[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotAuthorize::test_non_member_is_refused[AuthSubjectFixture(subject='user_second', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_records_the_guild_for_the_organization[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_connecting_the_same_guild_twice_keeps_one_row[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+FAILED tests/integrations/discord/test_bot_connection_probe.py::TestBotCallback::test_member_removed_after_authorize_cannot_finish[AuthSubjectFixture(subject='user', scopes={'benefits:read', 'benefits:write', 'checkout_links:read', 'checkout_links:write', 'checkouts:read', 'checkouts:write', 'custom_fields:read', 'custom_fields:write', 'customer_meters:read', 'customer_portal:read', 'customer_portal:write', 'customer_seats:read', 'customer_seats:write', 'customer_sessions:write', 'customers:read', 'customers:write', 'discounts:read', 'discounts:write', 'disputes:read', 'disputes:write', 'email', 'events:read', 'events:write', 'files:read', 'files:write', 'license_keys:read', 'license_keys:write', 'member_sessions:write', 'members:read', 'members:write', 'meters:read', 'meters:write', 'metrics:read', 'metrics:write', 'notification_recipients:read', 'notification_recipients:write', 'notifications:read', 'notifications:write', 'openid', 'orders:read', 'orders:write', 'organization_access_tokens:read', 'organization_access_tokens:write', 'organizations:read', 'organizations:write', 'payments:read', 'payouts:read', 'payouts:write', 'products:read', 'products:write', 'profile', 'refunds:read', 'refunds:write', 'subscriptions:read', 'subscriptions:write', 'transactions:read', 'transactions:write', 'user:read', 'user:write', 'wallets:read', 'wallets:write', 'webhooks:read', 'webhooks:write'})]
+========================= 5 failed, 1 passed in 2.73s ==========================

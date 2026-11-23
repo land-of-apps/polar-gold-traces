@@ -1,0 +1,14 @@
+diff --git a/server/tests/conftest.py b/server/tests/conftest.py
+index a83cec910..f668b3c74 100644
+--- a/server/tests/conftest.py
++++ b/server/tests/conftest.py
+@@ -2,6 +2,9 @@ import os
+ 
+ os.environ["POLAR_ENV"] = "testing"
+ 
++if os.environ.get("APPMAP"):
++    import appmap_bootstrap  # noqa: F401
++
+ 
+ from tests.fixtures import *  # noqa
+ import pytest

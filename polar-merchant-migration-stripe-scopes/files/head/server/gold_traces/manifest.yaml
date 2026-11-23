@@ -1,0 +1,221 @@
+schema_version: 2
+
+commands:
+  record: "uv run appmap-python pytest '{test_file}::{test_name}' -q -p no:randomly; uv run python appmap_shorten.py tmp/appmap"
+  record_env:
+    APPMAP: "true"
+    APPMAP_DISPLAY_PARAMS: "true"
+    POLAR_ENV: testing
+    POLAR_EMAIL_RENDERER_BINARY_PATH: /tmp/email-renderer
+
+entries:
+  - feature: oauth2
+    test_file: tests/oauth2/endpoints/test_oauth2.py
+    test_name: TestOAuth2Authorize::test_dynamically_registered_client_defaults_to_user
+    appmap_path: pytest/tests_oauth2_endpoints_test_oauth2_TestOAuth2Authorize_test_dynamically_registered_client_defaults_to_user_AuthSubjectFixture_subj-8b9d9acd.appmap.json
+    summary: "O auth2 authorize dynamically registered client defaults to user"
+  - feature: refund
+    test_file: tests/refund/test_endpoints.py
+    test_name: TestCreateRefunds::test_valid_partial_to_full
+    appmap_path: pytest/tests_refund_test_endpoints_TestCreateRefunds_test_valid_partial_to_full_AuthSubjectFixture_subject__user___scopes___refunds_write___.appmap.json
+    summary: "Create refunds valid partial to full"
+  - feature: organization
+    test_file: tests/organization/test_endpoints.py
+    test_name: TestGetReview::test_valid
+    appmap_path: pytest/tests_organization_test_endpoints_TestGetReview_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_w-effadc69.appmap.json
+    summary: "Get review valid"
+  - feature: license_key
+    test_file: tests/license_key/test_endpoints.py
+    test_name: TestCustomerPortalRotateLicenseKey::test_rotate
+    appmap_path: pytest/tests_license_key_test_endpoints_TestCustomerPortalRotateLicenseKey_test_rotate_AuthSubjectFixture_subject__customer___scopes___cu-52c1f765.appmap.json
+    summary: "Customer portal rotate license key rotate"
+  - feature: oauth2
+    test_file: tests/oauth2/endpoints/test_oauth2.py
+    test_name: TestOAuth2Token::test_authorization_code_id_token_signed_with_published_key
+    appmap_path: pytest/tests_oauth2_endpoints_test_oauth2_TestOAuth2Token_test_authorization_code_id_token_signed_with_published_key_anonymous.appmap.json
+    summary: "O auth2 token authorization code id token signed with published key"
+  - feature: auth
+    test_file: tests/auth/test_endpoints.py
+    test_name: TestComplete::test_valid
+    appmap_path: pytest/tests_auth_test_endpoints_TestComplete_test_valid_anonymous.appmap.json
+    summary: "Complete valid"
+  - feature: integrations
+    test_file: tests/integrations/slack/test_endpoints.py
+    test_name: TestCallback::test_provider_error_redirects_to_return_to_without_install
+    appmap_path: pytest/tests_integrations_slack_test_endpoints_TestCallback_test_provider_error_redirects_to_return_to_without_install_AuthSubjectFixture-09870a29.appmap.json
+    summary: "Callback provider error redirects to return to without install"
+  - feature: customer
+    test_file: tests/customer/test_endpoints.py
+    test_name: TestDeleteCustomerWithAnonymize::test_preserves_external_id
+    appmap_path: pytest/tests_customer_test_endpoints_TestDeleteCustomerWithAnonymize_test_preserves_external_id_AuthSubjectFixture_subject__user___scopes-ac2aff22.appmap.json
+    summary: "Delete customer with anonymize preserves external id"
+  - feature: subscription
+    test_file: tests/subscription/test_endpoints.py
+    test_name: TestExportSubscriptions::test_organization
+    appmap_path: pytest/tests_subscription_test_endpoints_TestExportSubscriptions_test_organization_AuthSubjectFixture_subject__organization___scopes___su-daf74310.appmap.json
+    summary: "Export subscriptions organization"
+  - feature: organization
+    test_file: tests/organization/test_endpoints.py
+    test_name: TestInviteOrganization::test_inviter_part_of_org
+    appmap_path: pytest/tests_organization_test_endpoints_TestInviteOrganization_test_inviter_part_of_org_AuthSubjectFixture_subject__user___scopes___bene-1f9fc477.appmap.json
+    summary: "Invite organization inviter part of org"
+  - feature: subscription
+    test_file: tests/subscription/test_endpoints.py
+    test_name: TestGetChargePreview::test_paused_with_resume
+    appmap_path: pytest/tests_subscription_test_endpoints_TestGetChargePreview_test_paused_with_resume_AuthSubjectFixture_subject__user___scopes___benefit-f2ccdf20.appmap.json
+    summary: "Get charge preview paused with resume"
+  - feature: customer_session
+    test_file: tests/customer_session/test_endpoints.py
+    test_name: TestCreate::test_external_member_id
+    appmap_path: pytest/tests_customer_session_test_endpoints_TestCreate_test_external_member_id_AuthSubjectFixture_subject__organization___scopes___benef-fdbf5365.appmap.json
+    summary: "Create external member id"
+  - feature: organization
+    test_file: tests/organization/test_endpoints.py
+    test_name: TestGetEmbedStatus::test_listed_host_not_reported
+    appmap_path: pytest/tests_organization_test_endpoints_TestGetEmbedStatus_test_listed_host_not_reported_AuthSubjectFixture_subject__user___scopes___ben-03dbfda9.appmap.json
+    summary: "Get embed status listed host not reported"
+  - feature: oauth2
+    test_file: tests/oauth2/endpoints/test_oauth2.py
+    test_name: TestOAuth2Consent::test_allow
+    appmap_path: pytest/tests_oauth2_endpoints_test_oauth2_TestOAuth2Consent_test_allow_AuthSubjectFixture_subject__user___scopes___benefits_read____benef-5ea3173d.appmap.json
+    summary: "O auth2 consent allow"
+  - feature: customer
+    test_file: tests/customer/test_endpoints.py
+    test_name: TestGetState::test_valid
+    appmap_path: pytest/tests_customer_test_endpoints_TestGetState_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_write_-f916cbed.appmap.json
+    summary: "Get state valid"
+  - feature: benefit
+    test_file: tests/benefit/test_endpoints.py
+    test_name: TestListBenefitFiles::test_valid
+    appmap_path: pytest/tests_benefit_test_endpoints_TestListBenefitFiles_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits-58460547.appmap.json
+    summary: "List benefit files valid"
+  - feature: integrations
+    test_file: tests/integrations/slack/test_endpoints.py
+    test_name: TestPostCredentials::test_saves_credentials
+    appmap_path: pytest/tests_integrations_slack_test_endpoints_TestPostCredentials_test_saves_credentials_AuthSubjectFixture_subject__user___scopes___org-0828cf1c.appmap.json
+    summary: "Post credentials saves credentials"
+  - feature: subscription
+    test_file: tests/subscription/test_endpoints.py
+    test_name: TestSubscriptionRevoke::test_valid
+    appmap_path: pytest/tests_subscription_test_endpoints_TestSubscriptionRevoke_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____b-d28b825e.appmap.json
+    summary: "Subscription revoke valid"
+  - feature: organization
+    test_file: tests/organization/test_endpoints.py
+    test_name: TestDeleteOrganization::test_valid_no_activity
+    appmap_path: pytest/tests_organization_test_endpoints_TestDeleteOrganization_test_valid_no_activity_AuthSubjectFixture_subject__user___scopes___benefi-f8a27be7.appmap.json
+    summary: "Delete organization valid no activity"
+  - feature: product
+    test_file: tests/product/test_endpoints.py
+    test_name: TestCreateProduct::test_valid
+    appmap_path: pytest/tests_product_test_endpoints_TestCreateProduct_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_wr-25642356.appmap.json
+    summary: "Create product valid"
+  - feature: license_key
+    test_file: tests/license_key/test_endpoints.py
+    test_name: TestLicenseKeyEndpoints::test_get_activation
+    appmap_path: pytest/tests_license_key_test_endpoints_TestLicenseKeyEndpoints_test_get_activation_AuthSubjectFixture_subject__organization___scopes___b-c0e48fcd.appmap.json
+    summary: "License key endpoints get activation"
+  - feature: webhooks
+    test_file: tests/webhooks/test_endpoints.py
+    test_name: TestUpdateWebhookEndpoint::test_next_ignores_deprecated_secret
+    appmap_path: pytest/tests_webhooks_test_endpoints_TestUpdateWebhookEndpoint_test_next_ignores_deprecated_secret_AuthSubjectFixture_subject__organizati-d7dd69d9.appmap.json
+    summary: "Update webhook endpoint next ignores deprecated secret"
+  - feature: subscription
+    test_file: tests/subscription/test_endpoints.py
+    test_name: TestSubscriptionUpdateSeats::test_trialing_subscription
+    appmap_path: pytest/tests_subscription_test_endpoints_TestSubscriptionUpdateSeats_test_trialing_subscription_AuthSubjectFixture_subject__user___scopes-4f40e9fc.appmap.json
+    summary: "Subscription update seats trialing subscription"
+  - feature: subscription
+    test_file: tests/subscription/test_endpoints.py
+    test_name: TestSubscriptionUpdateResume::test_valid
+    appmap_path: pytest/tests_subscription_test_endpoints_TestSubscriptionUpdateResume_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_rea-846f44b6.appmap.json
+    summary: "Subscription update resume valid"
+  - feature: user
+    test_file: tests/user/test_endpoints.py
+    test_name: TestDeleteUser::test_no_organizations
+    appmap_path: pytest/tests_user_test_endpoints_TestDeleteUser_test_no_organizations_AuthSubjectFixture_subject__user___scopes___benefits_read____benefi-3ed2b2b8.appmap.json
+    summary: "Delete user no organizations"
+  - feature: organization
+    test_file: tests/organization/test_endpoints.py
+    test_name: TestUpdateSSOEnforced::test_enable_from_scoped_session
+    appmap_path: pytest/tests_organization_test_endpoints_TestUpdateSSOEnforced_test_enable_from_scoped_session_AuthSubjectFixture_subject__user___scopes_-0625786a.appmap.json
+    summary: "Update sso enforced enable from scoped session"
+  - feature: benefit
+    test_file: tests/benefit/test_endpoints.py
+    test_name: TestCreateBenefit::test_valid
+    appmap_path: pytest/tests_benefit_test_endpoints_TestCreateBenefit_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_wr-d9a76dc4.appmap.json
+    summary: "Create benefit valid"
+  - feature: order
+    test_file: tests/order/test_endpoints.py
+    test_name: TestExportOrders::test_organization
+    appmap_path: pytest/tests_order_test_endpoints_TestExportOrders_test_organization_AuthSubjectFixture_subject__organization___scopes___orders_read___.appmap.json
+    summary: "Export orders organization"
+  - feature: customer
+    test_file: tests/customer/test_endpoints.py
+    test_name: TestCustomerGrowth::test_unaligned_bounds_include_boundary_buckets
+    appmap_path: pytest/tests_customer_test_endpoints_TestCustomerGrowth_test_unaligned_bounds_include_boundary_buckets_AuthSubjectFixture_subject__user__-a2181742.appmap.json
+    summary: "Customer growth unaligned bounds include boundary buckets"
+  - feature: refund
+    test_file: tests/refund/test_endpoints.py
+    test_name: TestListRefunds::test_valid
+    appmap_path: pytest/tests_refund_test_endpoints_TestListRefunds_test_valid_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_write-bcb45443.appmap.json
+    summary: "List refunds valid"
+  - feature: user
+    test_file: tests/user/test_endpoints.py
+    test_name: test_get_users_me_excludes_blocked_organizations
+    appmap_path: pytest/test_get_users_me_excludes_blocked_organizations_AuthSubjectFixture_subject__user___scopes___benefits_read____benefits_write____ch-f96447dc.appmap.json
+    summary: "get users me excludes blocked organizations"
+  - feature: oauth2
+    test_file: tests/oauth2/endpoints/test_oauth2.py
+    test_name: TestOAuth2ConfigureDelete::test_token_valid
+    appmap_path: pytest/tests_oauth2_endpoints_test_oauth2_TestOAuth2ConfigureDelete_test_token_valid_anonymous.appmap.json
+    summary: "O auth2 configure delete token valid"
+  - feature: order
+    test_file: tests/order/test_endpoints.py
+    test_name: TestGetOrderReceipt::test_200_when_receipt_ready
+    appmap_path: pytest/tests_order_test_endpoints_TestGetOrderReceipt_test_200_when_receipt_ready_AuthSubjectFixture_subject__user___scopes___orders_read___.appmap.json
+    summary: "Get order receipt 200 when receipt ready"
+  - feature: payment
+    test_file: tests/payment/test_endpoints.py
+    test_name: TestListPayments::test_filter_by_customer_id
+    appmap_path: pytest/tests_payment_test_endpoints_TestListPayments_test_filter_by_customer_id_AuthSubjectFixture_subject__user___scopes___benefits_read-c7e2152d.appmap.json
+    summary: "List payments filter by customer id"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_fully_scoped_key_connects
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_fully_scoped_key_connects_AuthSubjectFixture_subject__-aa7879d8.appmap.json
+    summary: "A fully permitted Stripe key connects and stores the account"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_key_missing_two_permissions_reports_both
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_key_missing_two_permissions_reports_both_AuthSubjectFi-7a4232f7.appmap.json
+    summary: "Two missing permissions are reported in one answer"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_key_without_account_read_is_a_client_error
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_key_without_account_read_is_a_client_error_AuthSubject-afa03404.appmap.json
+    summary: "A key that cannot read its own account is answered as a client error"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_key_without_account_read_persists_nothing
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_key_without_account_read_persists_nothing_AuthSubjectF-39d0ad0e.appmap.json
+    summary: "A key that cannot read its own account leaves no migration behind"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_key_without_subscription_write_is_rejected
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_key_without_subscription_write_is_rejected_AuthSubject-7980422d.appmap.json
+    summary: "A key that cannot cancel a subscription is rejected"
+  - feature: merchant-migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_stripe_reads_per_connection
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_stripe_reads_per_connection_AuthSubjectFixture_subject-e8dda5e3.appmap.json
+    summary: "Stripe calls made while connecting one key"
+  - feature: merchant_migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_source_with_connect_accounts_is_rejected
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_source_with_connect_accounts_is_rejected_AuthSubjectFi-b661cd9f.appmap.json
+    summary: "Connect key a source with Connect accounts is rejected"
+  - feature: merchant_migration
+    test_file: tests/merchant_migration/test_create_key_scopes_focused.py
+    test_name: TestConnectKey::test_connect_read_denied_hides_the_connect_blocker
+    appmap_path: pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_connect_read_denied_hides_the_connect_blocker_AuthSubj-d79a8600.appmap.json
+    summary: "Connect key a key without Connect read hides the Connect blocker"

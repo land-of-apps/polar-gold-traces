@@ -1,0 +1,6 @@
+{
+  "column_type": "character varying(80)",
+  "rewritten": true,
+  "rows": 200000,
+  "concurrent_read_wait_seconds": 0.401
+}
