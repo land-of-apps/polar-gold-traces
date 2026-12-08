@@ -1,0 +1,231 @@
+{
+ "summary": "Polar refuses to migrate a Stripe platform (an account with Connect accounts under it). If the merchant's restricted key cannot list Connect accounts, the check reads \"refused\" as \"none\" and records the migration with HTTP 201. PR 14558 improved the key check but does not close this. **Web requests (Stripe), SQL, resiliency.** Novel, medium; latent on both commits.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A merchant on a Stripe platform account starts a migration",
+    "sub": "Platforms with Connect accounts must be refused: Polar cannot copy their data correctly"
+   },
+   {
+    "title": "Their key is restricted: it may not list Connect accounts"
+   },
+   {
+    "title": "Stripe refuses the list",
+    "sub": "_has_connected_accounts treats the refusal as \"no Connect accounts\"",
+    "tone": "bad"
+   },
+   {
+    "title": "The platform check passes",
+    "sub": "INSERT INTO merchant_migrations",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the merchant sees",
+   "value": "201 Created",
+   "sub": "Migration accepted",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Unsupported source accepted",
+   "sub": "The problem surfaces later, during the copy",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test test_connect_read_denied_hides_the_connect_blocker, identical on BASE d36ddec10 and HEAD 5dc0e9f23f (PR 14558)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/server/gold_traces/baseline/appmaps/pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_connect_read_denied_hides_the_connect_blocker_AuthSubj-d79a8600.appmap.json",
+   "caption": "**Before the change** (BASE `d36ddec10`): the Connect list is refused, read as none, and the migration is inserted.",
+   "notes": {
+    "hide": [
+     "should_sample",
+     "on_start",
+     "set",
+     "get_route_handler",
+     "send",
+     "_scrubbing_callback",
+     "on_end",
+     "clear",
+     "is_anonymous",
+     "is_web_session",
+     "utc_now",
+     "json_serializer",
+     "get_middleware",
+     "generate_unique_id_function",
+     "get_accessible_org_ids",
+     "is_organization",
+     "is_user",
+     "from_session",
+     "get_user_org_ids",
+     "select_accessible_org_ids",
+     "roles_with_permission",
+     "get_base_statement",
+     "get_one_or_none",
+     "is_production",
+     "is_environment",
+     "generate_id",
+     "_check_account",
+     "_blockers",
+     "sql:UPDATE organizations",
+     "sql:SELECT user_organizations",
+     "sql:SELECT organizations",
+     "_assert_feature_enabled",
+     "get_by_id",
+     "is_merchant_migration_enabled (get)",
+     "_is_live_key",
+     "_probe_scope",
+     "_probe_subscription_write",
+     "get_account_id",
+     "_current_account",
+     "_build_stripe_credentials",
+     "encrypt",
+     "is_sandbox",
+     "generate_data_key",
+     "generate_data_key_sync",
+     "_seal",
+     "lock_stripe_account",
+     "pg_advisory_xact_lock",
+     "stripe_account_id_exists",
+     "create#2",
+     "process_bind_param",
+     "source_connected (get)",
+     "source (get)",
+     "sql:SELECT pg_advisory",
+     "sql:SELECT EXISTS",
+     "assert_organization_permission"
+    ],
+    "title": "Before the change (BASE d36ddec10)",
+    "subtitle": "A refused Connect list is read as \"no Connect accounts\". The migration is recorded.",
+    "pageTitle": "Polar migration BASE",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "1 \u00b7 Merchant connects a restricted Stripe key"
+     },
+     {
+      "at": "_has_connected_accounts",
+      "heading": "2 \u00b7 Does the source have Connect accounts?"
+     },
+     {
+      "at": "sql:INSERT INTO merchant_migrations",
+      "heading": "3 \u00b7 Migration recorded"
+     }
+    ],
+    "notes": [
+     {
+      "end": "_has_connected_accounts",
+      "kind": "error",
+      "heading": "stripe.py:162 _has_connected_accounts",
+      "lines": [
+       "Stripe refuses the list (key can't see it)",
+       "\u2192 answered as \"no Connect accounts\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/server/gold_traces/baseline/appmaps/pytest/tests_merchant_migration_test_create_key_scopes_focused_TestConnectKey_test_connect_read_denied_hides_the_connect_blocker_AuthSubj-d79a8600.appmap.json",
+   "caption": "**After the change** (HEAD `5dc0e9f23f`, PR 14558): the new account read runs, but the Connect list is still read the same way and the migration is still inserted.",
+   "notes": {
+    "hide": [
+     "should_sample",
+     "on_start",
+     "set",
+     "get_route_handler",
+     "send",
+     "_scrubbing_callback",
+     "on_end",
+     "clear",
+     "is_anonymous",
+     "is_web_session",
+     "utc_now",
+     "json_serializer",
+     "get_middleware",
+     "generate_unique_id_function",
+     "get_accessible_org_ids",
+     "is_organization",
+     "is_user",
+     "from_session",
+     "get_user_org_ids",
+     "select_accessible_org_ids",
+     "roles_with_permission",
+     "get_base_statement",
+     "get_one_or_none",
+     "is_production",
+     "is_environment",
+     "generate_id",
+     "_check_account",
+     "_blockers",
+     "sql:UPDATE organizations",
+     "sql:SELECT user_organizations",
+     "sql:SELECT organizations",
+     "_assert_feature_enabled",
+     "get_by_id",
+     "is_merchant_migration_enabled (get)",
+     "_is_live_key",
+     "_probe_scope",
+     "_probe_subscription_write",
+     "get_account_id",
+     "_current_account",
+     "_build_stripe_credentials",
+     "encrypt",
+     "is_sandbox",
+     "generate_data_key",
+     "generate_data_key_sync",
+     "_seal",
+     "lock_stripe_account",
+     "pg_advisory_xact_lock",
+     "stripe_account_id_exists",
+     "create#2",
+     "process_bind_param",
+     "source_connected (get)",
+     "source (get)",
+     "sql:SELECT pg_advisory",
+     "sql:SELECT EXISTS",
+     "assert_organization_permission"
+    ],
+    "title": "After the change (HEAD 5dc0e9f23f, PR 14558)",
+    "subtitle": "The new account read passes; the refused Connect list is still read as none. Still recorded.",
+    "pageTitle": "Polar migration HEAD",
+    "steps": [
+     {
+      "at": "create#1",
+      "heading": "1 \u00b7 Merchant connects a restricted Stripe key"
+     },
+     {
+      "at": "_has_connected_accounts",
+      "heading": "2 \u00b7 Does the source have Connect accounts?"
+     },
+     {
+      "at": "sql:INSERT INTO merchant_migrations",
+      "heading": "3 \u00b7 Migration recorded"
+     }
+    ],
+    "notes": [
+     {
+      "end": "_has_connected_accounts",
+      "kind": "error",
+      "heading": "stripe.py:162 _has_connected_accounts",
+      "lines": [
+       "Stripe refuses the list (key can't see it)",
+       "\u2192 answered as \"no Connect accounts\""
+      ]
+     },
+     {
+      "end": "_probe_account_read",
+      "kind": "ok",
+      "lines": [
+       "New in this PR: account read probed up front"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

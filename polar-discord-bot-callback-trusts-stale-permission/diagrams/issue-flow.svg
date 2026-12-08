@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1051" width="620" height="525"><rect width="1240" height="1051" fill="#ffffff"/><rect x="24" y="86" width="1192" height="941" rx="18" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/><text x="24" y="52" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#1f2328" text-anchor="start">What goes wrong</text>
+<rect x="48" y="110" width="1144" height="117" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="620.0" y="164" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">A merchant member starts installing Polar's Discord bot</text>
+<text x="620.0" y="199" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1a7f37" text-anchor="middle">authorize checks products_manage and signs the organization into a 15-minute state token</text>
+<line x1="620.0" y1="237" x2="620.0" y2="257" stroke="#1f2328" stroke-width="2"/><path d="M614.0 251 L620.0 258 L626.0 251" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="48" y="267" width="1144" height="114" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="620.0" y="321" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">An admin removes them from the organization</text>
+<text x="620.0" y="354" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#59636e" text-anchor="middle">DELETE FROM user_organizations</text>
+<line x1="620.0" y1="391" x2="620.0" y2="411" stroke="#1f2328" stroke-width="2"/><path d="M614.0 405 L620.0 412 L626.0 405" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="48" y="421" width="1144" height="117" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="620.0" y="475" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">Discord sends them back to the callback with the same token</text>
+<text x="620.0" y="510" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#a8261b" text-anchor="middle">The callback checks the token is theirs, not that they are still a member</text>
+<line x1="620.0" y1="548" x2="620.0" y2="568" stroke="#1f2328" stroke-width="2"/><path d="M614.0 562 L620.0 569 L626.0 562" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="48" y="578" width="1144" height="117" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="620.0" y="632" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">The Discord server is recorded for the organization</text>
+<text x="620.0" y="667" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#a8261b" text-anchor="middle">INSERT INTO discord_guild_connections</text>
+<line x1="620.0" y1="705" x2="620.0" y2="725" stroke="#1f2328" stroke-width="2"/><path d="M614.0 719 L620.0 726 L626.0 719" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="48.0" y="735" width="563.0" height="194" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="329.5" y="794" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
+<text x="329.5" y="832" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">What the merchant sees</text>
+<text x="329.5" y="869" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#1a7f37" text-anchor="middle">Install succeeds</text>
+<text x="329.5" y="902" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#59636e" text-anchor="middle">Success redirect with guild_id</text>
+<circle cx="329.5" cy="771" r="15" fill="none" stroke="#1a7f37" stroke-width="3"/><path d="M322.5 771 l5 5 l9 -10" fill="none" stroke="#1a7f37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="629.0" y="735" width="563.0" height="194" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="910.5" y="794" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
+<text x="910.5" y="832" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1f2328" text-anchor="middle">Actual outcome</text>
+<text x="910.5" y="869" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#a8261b" text-anchor="middle">Ex-member attaches a server</text>
+<text x="910.5" y="902" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#59636e" text-anchor="middle">Written on a permission that no longer holds</text>
+<path d="M910.5 755 L927.5 785 L893.5 785 Z" fill="none" stroke="#a8261b" stroke-width="3" stroke-linejoin="round"/><line x1="910.5" y1="766" x2="910.5" y2="775" stroke="#a8261b" stroke-width="3" stroke-linecap="round"/><circle cx="910.5" cy="780" r="1.8" fill="#a8261b"/>
+<text x="48" y="975" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#59636e" text-anchor="start">From the recorded probe test_member_removed_after_authorize_cannot_finish on BASE 6252799c6 and HEAD 75e7d3979</text>
+<text x="48" y="1003" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#59636e" text-anchor="start">(PR 14577). The fix is one permission check in the callback.</text></svg>

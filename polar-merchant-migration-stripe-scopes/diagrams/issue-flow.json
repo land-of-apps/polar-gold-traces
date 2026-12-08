@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A merchant on a Stripe platform account starts a migration",
+   "sub": "Platforms with Connect accounts must be refused: Polar cannot copy their data correctly"
+  },
+  {
+   "title": "Their key is restricted: it may not list Connect accounts"
+  },
+  {
+   "title": "Stripe refuses the list",
+   "sub": "_has_connected_accounts treats the refusal as \"no Connect accounts\"",
+   "tone": "bad"
+  },
+  {
+   "title": "The platform check passes",
+   "sub": "INSERT INTO merchant_migrations",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the merchant sees",
+  "value": "201 Created",
+  "sub": "Migration accepted",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Unsupported source accepted",
+  "sub": "The problem surfaces later, during the copy",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test test_connect_read_denied_hides_the_connect_blocker, identical on BASE d36ddec10 and HEAD 5dc0e9f23f (PR 14558)."
+}

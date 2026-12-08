@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "Polar stores hashed sessions and API tokens",
+   "sub": "Every authenticated request reads these tables"
+  },
+  {
+   "title": "PR 14598: widen 8 columns to varchar(80)",
+   "sub": "One Alembic migration, one transaction",
+   "tone": "bad"
+  },
+  {
+   "title": "Each ALTER COLUMN rewrites its whole table",
+   "sub": "user_sessions, personal_access_tokens, oauth2_clients \u2026 all locked until the last one finishes",
+   "tone": "bad"
+  },
+  {
+   "title": "lock_timeout = 5s only limits waiting for the lock",
+   "sub": "It does not limit how long the rewrite holds it",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the deploy shows",
+  "value": "Migration succeeds",
+  "sub": "72-character hashes now store",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "All sign-ins wait; no rollback",
+  "sub": "Readers blocked (0.40 s at 200k rows); downgrade fails once wide values exist",
+  "tone": "bad"
+ },
+ "caption": "From the recorded migration test on BASE 52c4169fc and HEAD 36ba3c6348 (PR 14598), with 200,000 seeded user_sessions rows. Upstream reverted the change the same day (PR 14604)."
+}

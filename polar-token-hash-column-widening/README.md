@@ -1,6 +1,37 @@
 # polar: widening the token and hash columns to varchar(80)
 
-    track          novel, HEAD introduced it (migration locking and rollback); blind review of a feature PR
+<!-- cover:start -->
+## At a glance
+
+PR 14598 widened eight token and hash columns from character(64) to varchar(80) in one migration. It works in the app, but the migration rewrites all eight tables (sessions, API tokens, OAuth clients) in one transaction, blocking every sign-in while it runs, and its rollback fails once a wide value has been written. Upstream reverted it the same day. **SQL, resiliency, credentials.** Novel, medium.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the change** (BASE `52c4169fc`): upgrading the database runs no `ALTER COLUMN`; the token columns stay `character(64)`.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the change** (HEAD `36ba3c6348`, PR 14598): eight `ALTER COLUMN ... TYPE VARCHAR` statements in one transaction, each rewriting a table every sign-in reads.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, HEAD introduced it (migration locking and rollback); blind review of a feature PR
     upstream       polarsource/polar
     what it is     payment and merchant of record platform: a FastAPI server over PostgreSQL,
                    with subscriptions, orders, a customer portal, a background worker and the

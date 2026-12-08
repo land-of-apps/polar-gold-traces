@@ -1,0 +1,82 @@
+{
+ "title": "After the change (HEAD 255148e1aa, PR 14596)",
+ "subtitle": "encode now fetches the platform signer: in production, one KMS call per state token.",
+ "pageTitle": "Polar JWKS HEAD",
+ "steps": [
+  {
+   "at": "build_authorize_url",
+   "heading": "Merchant starts a connect flow"
+  },
+  {
+   "at": "get_signer",
+   "heading": "New: platform signer"
+  }
+ ],
+ "notes": [
+  {
+   "end": "sign",
+   "kind": "error",
+   "heading": "kit/jwt.py sign_jws (HEAD)",
+   "lines": [
+    "RS256 with the JWKS key, same key id as identity tokens",
+    "Hosted: KMS call, 3 s connect / 5 s read, up to 3 retries"
+   ]
+  }
+ ],
+ "hide": [
+  "_assert_slack_benefit_enabled",
+  "_b64encode",
+  "_b64url",
+  "_encode_context",
+  "_get_writable_integration",
+  "_healthz_matcher",
+  "_scrubbing_callback",
+  "_seal",
+  "_worker_health_matcher",
+  "assert_organization_permission",
+  "clear",
+  "create_expiration_dt",
+  "encrypt",
+  "encrypt_client_secret",
+  "encrypt_signing_secret",
+  "from_session",
+  "generate_data_key",
+  "generate_data_key_sync",
+  "generate_frontend_url",
+  "generate_id",
+  "generate_unique_id_function",
+  "generate_uuid",
+  "get",
+  "get_accessible_org_ids",
+  "get_base_statement",
+  "get_by_id",
+  "get_middleware",
+  "get_one_or_none",
+  "get_route_handler",
+  "get_safe_return_url",
+  "get_user_org_ids",
+  "is_anonymous",
+  "is_environment",
+  "is_organization",
+  "is_production",
+  "is_sandbox",
+  "is_user",
+  "json_serializer",
+  "on_end",
+  "on_start",
+  "process_bind_param",
+  "process_result_value",
+  "roles_with_permission",
+  "select_accessible_org_ids",
+  "select_user_org_ids",
+  "send",
+  "set",
+  "should_sample",
+  "sql:INSERT INTO slack_apps (organization_id,",
+  "sql:SELECT organizations.name, organizations",
+  "sql:SELECT slack_apps.organization_id, slack",
+  "sql:SELECT user_organizations.organization_i",
+  "sql:UPDATE organizations SET feature_setting",
+  "utc_now"
+ ]
+}

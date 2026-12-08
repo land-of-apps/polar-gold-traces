@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "A merchant member starts installing Polar's Discord bot",
+   "sub": "authorize checks products_manage and signs the organization into a 15-minute state token",
+   "tone": "good"
+  },
+  {
+   "title": "An admin removes them from the organization",
+   "sub": "DELETE FROM user_organizations"
+  },
+  {
+   "title": "Discord sends them back to the callback with the same token",
+   "sub": "The callback checks the token is theirs, not that they are still a member",
+   "tone": "bad"
+  },
+  {
+   "title": "The Discord server is recorded for the organization",
+   "sub": "INSERT INTO discord_guild_connections",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the merchant sees",
+  "value": "Install succeeds",
+  "sub": "Success redirect with guild_id",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Ex-member attaches a server",
+  "sub": "Written on a permission that no longer holds",
+  "tone": "bad"
+ },
+ "caption": "From the recorded probe test_member_removed_after_authorize_cannot_finish on BASE 6252799c6 and HEAD 75e7d3979 (PR 14577). The fix is one permission check in the callback."
+}

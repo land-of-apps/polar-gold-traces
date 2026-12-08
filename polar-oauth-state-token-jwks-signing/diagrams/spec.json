@@ -1,0 +1,114 @@
+{
+ "summary": "PR 14596 moved OAuth state tokens (the token that remembers who is connecting Slack, Discord or GitHub) from signing with the app secret to the platform's published JWKS key, held in Amazon KMS in production. Two low findings: every connect flow now starts with a network call to the key service, and state tokens share the identity-token key, so the two cannot be rotated separately. **Cryptography, web requests (KMS).** Novel, low.",
+ "flow": {
+  "title": "What changes, and what it costs",
+  "steps": [
+   {
+    "title": "A merchant clicks \"Connect Slack\"",
+    "sub": "Polar issues a short-lived state token before sending them to Slack"
+   },
+   {
+    "title": "Before: signed with the app secret (HS256)",
+    "sub": "Local, cannot fail",
+    "tone": "good"
+   },
+   {
+    "title": "After PR 14596: signed with the published JWKS key (RS256)",
+    "sub": "In production the private key lives in Amazon KMS: one network call per token",
+    "tone": "bad"
+   },
+   {
+    "title": "Same signer and key id as the identity tokens",
+    "sub": "Only a type claim tells a state token from an identity token",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the merchant sees",
+   "value": "Connect works",
+   "sub": "Verifies against the published key",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "New failure point and shared key",
+   "sub": "KMS outage breaks every connect flow (about 24 s to error); keys can't rotate separately",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test test_kms_calls_per_issued_token_in_a_hosted_environment on BASE 822463c150 and HEAD 255148e1aa (PR 14596). Timeouts are read from the source, not measured."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/server/gold_traces/baseline/appmaps/pytest/tests_kit_test_jwt_state_token_focused_TestStateTokenIssued_test_kms_calls_per_issued_token_in_a_hosted_environment_AuthSubjectFix-c132043d.appmap.json",
+   "caption": "**Before the change** (BASE `822463c150`): the state token is encoded and signed locally with the application secret.",
+   "notes": {
+    "keep": [
+     "build_authorize_url",
+     "encode",
+     "get_signer",
+     "sign_jws",
+     "sign"
+    ],
+    "title": "Before the change (BASE 822463c150)",
+    "subtitle": "The state token is signed locally with the app secret. No network call.",
+    "pageTitle": "Polar JWKS BASE",
+    "steps": [
+     {
+      "at": "build_authorize_url",
+      "heading": "Merchant starts a connect flow"
+     }
+    ],
+    "notes": [
+     {
+      "after": "build_authorize_url",
+      "kind": "ok",
+      "heading": "kit/jwt.py encode (BASE)",
+      "lines": [
+       "HS256 with the application secret",
+       "no key id, no network"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/server/gold_traces/baseline/appmaps/pytest/tests_kit_test_jwt_state_token_focused_TestStateTokenIssued_test_kms_calls_per_issued_token_in_a_hosted_environment_AuthSubjectFix-c132043d.appmap.json",
+   "caption": "**After the change** (HEAD `255148e1aa`, PR 14596): `encode` now asks for the platform signer and signs with the JWKS key: in production, a KMS call per token.",
+   "notes": {
+    "keep": [
+     "build_authorize_url",
+     "encode",
+     "get_signer",
+     "sign_jws",
+     "sign"
+    ],
+    "title": "After the change (HEAD 255148e1aa, PR 14596)",
+    "subtitle": "encode now fetches the platform signer: in production, one KMS call per state token.",
+    "pageTitle": "Polar JWKS HEAD",
+    "steps": [
+     {
+      "at": "build_authorize_url",
+      "heading": "Merchant starts a connect flow"
+     },
+     {
+      "at": "get_signer",
+      "heading": "New: platform signer"
+     }
+    ],
+    "notes": [
+     {
+      "end": "sign",
+      "kind": "error",
+      "heading": "kit/jwt.py sign_jws (HEAD)",
+      "lines": [
+       "RS256 with the JWKS key, same key id as identity tokens",
+       "Hosted: KMS call, 3 s connect / 5 s read, up to 3 retries"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

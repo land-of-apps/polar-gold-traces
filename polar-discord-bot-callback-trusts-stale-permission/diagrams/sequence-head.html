@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar HEAD</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#6b7078; --line:#c9ccd1;
+  --lane:#e9ebee; --call:#2f5fd0; --sql:#7a4fc4; --err:#c7362f; --err-bg:#fdecea;
+  --ghost:#8a9099; --client:#b7791f; --client-bg:#fff6e6; --ok:#2e7d4f;
+  --add:#2e7d4f; --del:#c7362f; --chg:#b7791f; --mov:#2f7f99;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+    --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+    --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+    --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+  --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+  --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+  --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px 16px 40px}
+main{margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.diagram{overflow-x:auto;padding:8px 6px}
+.diagram svg{display:block;min-width:600px;width:100%;height:auto}
+
+/* svg text */
+svg text{font-family:inherit;fill:var(--ink);font-size:11.5px}
+svg .mono{font-family:var(--mono)}
+svg .bold{font-weight:700}
+.t-head{font-size:12.5px;font-weight:600;text-anchor:middle}
+.t-headsub{font-size:10.5px;text-anchor:middle;fill:var(--muted)}
+.t-step{font-size:11px;font-weight:700;fill:var(--muted)}
+.t-label{font-size:12px}
+.t-note{font-size:11.5px}
+.t-small{font-size:10.5px}
+.t-muted{fill:var(--muted)}
+.c-call{fill:var(--ink)}
+.c-sql{fill:var(--sql)}
+.c-err,.c-error{fill:var(--err)}
+.c-client{fill:var(--client)}
+.c-info{fill:var(--muted)}
+.c-ok{fill:var(--ok)}
+.d-add{fill:var(--add)} .d-del{fill:var(--del);text-decoration:line-through}
+.d-chg{fill:var(--chg)} .d-mov{fill:var(--mov)}
+
+/* svg shapes */
+.head{fill:var(--lane);stroke:var(--line)}
+.head-client{fill:var(--client-bg);stroke:var(--client);stroke-dasharray:4 3}
+.lifeline{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+.setup{fill:var(--lane)}
+.loopbox{fill:none;stroke:var(--line);stroke-dasharray:2 3}
+.act{fill:var(--card);stroke:var(--call)}
+.act-err{fill:var(--err-bg);stroke:var(--err)}
+.note{stroke-width:1}
+.note-client{fill:var(--client-bg);stroke:var(--client)}
+.note-error{fill:var(--err-bg);stroke:var(--err)}
+.note-info{fill:var(--lane);stroke:var(--line)}
+.note-ok{fill:var(--card);stroke:var(--ok)}
+line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
+.s-call{stroke:var(--call)} .s-sql{stroke:var(--sql)} .s-err{stroke:var(--err);stroke-width:1.8}
+.s-client{stroke:var(--client)} .s-add{stroke:var(--add)} .s-del{stroke:var(--del);stroke-dasharray:5 3}
+.s-chg{stroke:var(--chg)} .s-mov{stroke:var(--mov)}
+.dashed{stroke-dasharray:6 4}
+.f-call{fill:var(--call)} .f-sql{fill:var(--sql)} .f-err{fill:var(--err)} .f-client{fill:var(--client)}
+.f-add{fill:var(--add)} .f-del{fill:var(--del)} .f-chg{fill:var(--chg)} .f-mov{fill:var(--mov)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.lg::before{content:"";display:inline-block;width:18px;height:0;border-top:2px solid var(--line);margin-right:6px;vertical-align:middle}
+.lg-call::before{border-color:var(--call)} .lg-sql::before{border-color:var(--sql)}
+.lg-err::before{border-color:var(--err)} .lg-client::before{border-color:var(--client);border-top-style:dashed}
+.lg-loop::before{border-top-style:dotted} .lg-add::before{border-color:var(--add)}
+.lg-del::before{border-color:var(--del);border-top-style:dashed} .lg-chg::before{border-color:var(--chg)}
+.lg-mov::before{border-color:var(--mov)}
+
+</style>
+</head>
+<body>
+<main style="max-width:1215px">
+  <h1>After the change (HEAD 75e7d3979, PR 14577)</h1>
+  <p class="sub">The permission check runs once, before the member is removed. The callback inserts the row anyway.</p>
+  <div class="card diagram">
+<svg viewBox="0 0 1155 696" role="img" aria-label="After the change (HEAD 75e7d3979, PR 14577)">
+<defs>
+<marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
+<marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
+<marker id="m-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-err"/></marker>
+<marker id="m-client" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-client"/></marker>
+<marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-add"/></marker>
+<marker id="m-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-del"/></marker>
+<marker id="m-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-chg"/></marker>
+<marker id="m-mov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-mov"/></marker>
+</defs>
+<rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="80" y="28" class="t-head">test</text>
+<text x="80" y="43" class="t-headsub ">the recorded test</text>
+<line x1="80" y1="50" x2="80" y2="666" class="lifeline"/>
+<rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="270" y="35" class="t-head">kit</text>
+<line x1="270" y1="50" x2="270" y2="666" class="lifeline"/>
+<rect x="390" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="460" y="35" class="t-head">authz</text>
+<line x1="460" y1="50" x2="460" y2="666" class="lifeline"/>
+<rect x="580" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="650" y="35" class="t-head">discord</text>
+<line x1="650" y1="50" x2="650" y2="666" class="lifeline"/>
+<rect x="770" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="840" y="35" class="t-head">repository</text>
+<line x1="840" y1="50" x2="840" y2="666" class="lifeline"/>
+<rect x="960" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1030" y="35" class="t-head">Database</text>
+<line x1="1030" y1="50" x2="1030" y2="666" class="lifeline"/>
+<rect x="454" y="112" width="12" height="14" class="act act-call"/>
+<rect x="264" y="186" width="12" height="14" class="act act-call"/>
+<rect x="264" y="346" width="12" height="14" class="act act-call"/>
+<rect x="644" y="312" width="12" height="46" class="act act-call"/>
+<rect x="834" y="418" width="12" height="78" class="act act-call"/>
+<rect x="264" y="564" width="12" height="14" class="act act-call"/>
+<rect x="264" y="604" width="12" height="14" class="act act-call"/>
+<text x="10" y="78" class="t-step">1 · Member starts the bot install: permission checked</text>
+<text x="270" y="104" text-anchor="middle" class="t-label mono c-call">assert_organization_permission()</text>
+<line x1="86" y1="112" x2="453" y2="112" class="s-call" marker-end="url(#m-call)"/>
+<text x="555" y="144" text-anchor="middle" class="t-label mono c-sql"><title>SELECT user_organizations.organization_id 
+FROM user_organizations JOIN organizations ON user_organizations.organization_id = organizations.id 
+WHERE user_organizations.user_id = $1::UUID AND NOT user_organizations.deleted_at IS NOT NULL AND NOT organizations.deleted_at IS NOT NULL AND CAST((organizations.capabilities -&gt;&gt; $2::TEXT) AS BOOLEAN) AND user_organizations.role IN ($3::VARCHAR, $4::VARCHAR, $5::VARCHAR) AND organizations.sso_enforced IS NOT true</title>SELECT user_organizations.organization_id F…</text>
+<line x1="86" y1="152" x2="1023" y2="152" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="175" y="178" text-anchor="middle" class="t-label mono c-call">encode()</text>
+<line x1="86" y1="186" x2="263" y2="186" class="s-call" marker-end="url(#m-call)"/>
+<text x="10" y="218" class="t-step">2 · Member removed from the organization</text>
+<text x="555" y="244" text-anchor="middle" class="t-label mono c-sql"><title>DELETE FROM user_organizations WHERE user_organizations.user_id = $1::UUID AND user_organizations.organization_id = $2::UUID</title>DELETE FROM user_organizations WHERE user_o…</text>
+<line x1="86" y1="252" x2="1023" y2="252" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="10" y="278" class="t-step">3 · Discord callback: token decoded</text>
+<text x="365" y="304" text-anchor="middle" class="t-label mono c-call">get_decoded_token_state()</text>
+<line x1="86" y1="312" x2="643" y2="312" class="s-call" marker-end="url(#m-call)"/>
+<text x="460" y="338" text-anchor="middle" class="t-label mono c-call">decode()</text>
+<line x1="650" y1="346" x2="277" y2="346" class="s-call" marker-end="url(#m-call)"/>
+<text x="10" y="384" class="t-step">4 · Server recorded for the organization</text>
+<text x="460" y="410" text-anchor="middle" class="t-label mono c-call">create_if_absent()</text>
+<line x1="86" y1="418" x2="833" y2="418" class="s-call" marker-end="url(#m-call)"/>
+<rect x="856" y="430" width="288.59999999999997" height="60" rx="7" class="note note-error"/>
+<text x="868" y="448" class="t-note c-error bold">callback: no permission check</text>
+<text x="868" y="464" class="t-note c-error">Between decoding the token and this INSERT</text>
+<text x="868" y="480" class="t-note c-error">nothing reads user_organizations again.</text>
+<text x="555" y="522" text-anchor="middle" class="t-label mono c-sql"><title>INSERT INTO discord_guild_connections (organization_id, guild_id, user_id, id, created_at) VALUES ($1::UUID, $2::VARCHAR, $3::UUID, $4::UUID, $5::TIMESTAMP WITH TIME ZONE) ON CONFLICT (organization_id, guild_id) WHERE deleted_at IS NULL DO NOTHING</title>INSERT INTO discord_guild_connections (…)</text>
+<line x1="86" y1="530" x2="1023" y2="530" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="175" y="556" text-anchor="middle" class="t-label mono c-call">encode()</text>
+<line x1="86" y1="564" x2="263" y2="564" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="596" text-anchor="middle" class="t-label mono c-call">add_query_parameters()</text>
+<line x1="86" y1="604" x2="263" y2="604" class="s-call" marker-end="url(#m-call)"/>
+<text x="555" y="636" text-anchor="middle" class="t-label mono c-sql"><title>SELECT discord_guild_connections.organization_id, discord_guild_connections.guild_id, discord_guild_connections.user_id, discord_guild_connections.id, discord_guild_connections.created_at, discord_guild_connections.modified_at, discord_guild_connections.deleted_at 
+FROM discord_guild_connections 
+WHERE discord_guild_connections.organization_id = $1::UUID AND discord_guild_connections.deleted_at IS NULL</title>SELECT discord_guild_connections.* FROM dis…</text>
+<line x1="86" y1="644" x2="1023" y2="644" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="577.5" y="688" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+</svg>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
+  </div>
+</main>
+</body>
+</html>

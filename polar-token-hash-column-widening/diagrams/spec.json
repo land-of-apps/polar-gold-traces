@@ -1,0 +1,103 @@
+{
+ "summary": "PR 14598 widened eight token and hash columns from character(64) to varchar(80) in one migration. It works in the app, but the migration rewrites all eight tables (sessions, API tokens, OAuth clients) in one transaction, blocking every sign-in while it runs, and its rollback fails once a wide value has been written. Upstream reverted it the same day. **SQL, resiliency, credentials.** Novel, medium.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "Polar stores hashed sessions and API tokens",
+    "sub": "Every authenticated request reads these tables"
+   },
+   {
+    "title": "PR 14598: widen 8 columns to varchar(80)",
+    "sub": "One Alembic migration, one transaction",
+    "tone": "bad"
+   },
+   {
+    "title": "Each ALTER COLUMN rewrites its whole table",
+    "sub": "user_sessions, personal_access_tokens, oauth2_clients \u2026 all locked until the last one finishes",
+    "tone": "bad"
+   },
+   {
+    "title": "lock_timeout = 5s only limits waiting for the lock",
+    "sub": "It does not limit how long the rewrite holds it",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the deploy shows",
+   "value": "Migration succeeds",
+   "sub": "72-character hashes now store",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "All sign-ins wait; no rollback",
+   "sub": "Readers blocked (0.40 s at 200k rows); downgrade fails once wide values exist",
+   "tone": "bad"
+  },
+  "caption": "From the recorded migration test on BASE 52c4169fc and HEAD 36ba3c6348 (PR 14598), with 200,000 seeded user_sessions rows. Upstream reverted the change the same day (PR 14604)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/server/gold_traces/baseline/appmaps/pytest/tests_auth_test_token_column_width_focused_TestWideningMigration_test_the_widening_rewrites_the_table_rather_than_the_catalogue.appmap.json",
+   "caption": "**Before the change** (BASE `52c4169fc`): upgrading the database runs no `ALTER COLUMN`; the token columns stay `character(64)`.",
+   "notes": {
+    "keep": [
+     "get_postgres_dsn"
+    ],
+    "title": "Before the change (BASE 52c4169fc)",
+    "subtitle": "The same migration test: no widening migration exists, so no table is rewritten.",
+    "pageTitle": "Polar widening BASE",
+    "notes": [
+     {
+      "after": "get_postgres_dsn",
+      "kind": "ok",
+      "lines": [
+       "Upgrade to head: no ALTER COLUMN statements recorded.",
+       "Token and hash columns stay character(64)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/server/gold_traces/baseline/appmaps/pytest/tests_auth_test_token_column_width_focused_TestWideningMigration_test_the_widening_rewrites_the_table_rather_than_the_catalogue.appmap.json",
+   "caption": "**After the change** (HEAD `36ba3c6348`, PR 14598): eight `ALTER COLUMN ... TYPE VARCHAR` statements in one transaction, each rewriting a table every sign-in reads.",
+   "notes": {
+    "keep": [
+     "get_postgres_dsn",
+     "sql:alter column token type varchar",
+     "sql:alter column code type varchar",
+     "sql:client_secret_hash type varchar",
+     "sql:registration_access_token_hash type varchar"
+    ],
+    "title": "After the change (HEAD 36ba3c6348, PR 14598)",
+    "subtitle": "Eight ALTER COLUMN statements, one transaction: every session and token table is rewritten under one lock.",
+    "pageTitle": "Polar widening HEAD",
+    "steps": [
+     {
+      "at": "sql:ALTER TABLE customer_session_codes",
+      "heading": "PR 14598's migration: 8 columns, one transaction"
+     }
+    ],
+    "notes": [
+     {
+      "after": "sql:ALTER TABLE user_sessions",
+      "kind": "error",
+      "heading": "migration: widen token columns",
+      "lines": [
+       "All 8 tables stay locked until the last rewrite ends.",
+       "Downgrade back to character(64) fails once a wider value exists."
+      ]
+     }
+    ],
+    "setup": false,
+    "collapse": [
+     "get_postgres_dsn"
+    ]
+   }
+  }
+ ]
+}

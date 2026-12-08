@@ -1,0 +1,175 @@
+{
+ "summary": "PR 14577 made the Discord bot install check the merchant's permission, then record the Discord server for their organization when Discord sends them back. The callback trusts the check made up to fifteen minutes earlier, so someone removed from the organization in between still attaches a Discord server to it. **Access control, web requests, SQL.** Novel, low severity; still on upstream main when reviewed.",
+ "flow": {
+  "title": "What goes wrong",
+  "steps": [
+   {
+    "title": "A merchant member starts installing Polar's Discord bot",
+    "sub": "authorize checks products_manage and signs the organization into a 15-minute state token",
+    "tone": "good"
+   },
+   {
+    "title": "An admin removes them from the organization",
+    "sub": "DELETE FROM user_organizations"
+   },
+   {
+    "title": "Discord sends them back to the callback with the same token",
+    "sub": "The callback checks the token is theirs, not that they are still a member",
+    "tone": "bad"
+   },
+   {
+    "title": "The Discord server is recorded for the organization",
+    "sub": "INSERT INTO discord_guild_connections",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the merchant sees",
+   "value": "Install succeeds",
+   "sub": "Success redirect with guild_id",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Ex-member attaches a server",
+   "sub": "Written on a permission that no longer holds",
+   "tone": "bad"
+  },
+  "caption": "From the recorded probe test_member_removed_after_authorize_cannot_finish on BASE 6252799c6 and HEAD 75e7d3979 (PR 14577). The fix is one permission check in the callback."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/tests_integrations_discord_test_bot_connection_probe_TestBotCallback_test_member_removed_after_authorize_cannot_finish_AuthSubject-5bd8f8af.appmap.json",
+   "caption": "**Before the change** (BASE `6252799c6`): the bot install records nothing, so a member removed mid-flow attaches nothing.",
+   "notes": {
+    "hide": [
+     "should_sample",
+     "on_start",
+     "set",
+     "get_route_handler",
+     "send",
+     "_scrubbing_callback",
+     "on_end",
+     "clear",
+     "is_anonymous",
+     "is_web_session",
+     "create_expiration_dt",
+     "utc_now",
+     "get_safe_return_url",
+     "generate_uuid",
+     "from_session",
+     "is_organization",
+     "is_user",
+     "roles_with_permission",
+     "decode_unsafe",
+     "get_accessible_org_ids",
+     "get_user_org_ids",
+     "select_accessible_org_ids"
+    ],
+    "laneLabels": {
+     "test": {
+      "name": "Merchant member",
+      "sub": "the recorded test"
+     }
+    },
+    "title": "Before the change (BASE 6252799c6)",
+    "subtitle": "Authorize, member removed, callback: nothing is recorded for the organization.",
+    "pageTitle": "Polar BASE",
+    "steps": [
+     {
+      "at": "encode#1",
+      "heading": "1 \u00b7 Member starts the bot install"
+     },
+     {
+      "at": "sql:DELETE FROM user_organizations",
+      "heading": "2 \u00b7 Member removed from the organization"
+     },
+     {
+      "at": "get_decoded_token_state",
+      "heading": "3 \u00b7 Discord callback"
+     }
+    ],
+    "notes": [
+     {
+      "end": "add_query_parameters",
+      "kind": "ok",
+      "lines": [
+       "Redirect; no INSERT, nothing recorded",
+       "for the organization."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/tests_integrations_discord_test_bot_connection_probe_TestBotCallback_test_member_removed_after_authorize_cannot_finish_AuthSubject-5bd8f8af.appmap.json",
+   "caption": "**After the change** (HEAD `75e7d3979`, PR 14577): the permission check runs at authorize only. After the member is removed, the callback still inserts the `discord_guild_connections` row.",
+   "notes": {
+    "hide": [
+     "should_sample",
+     "on_start",
+     "set",
+     "get_route_handler",
+     "send",
+     "_scrubbing_callback",
+     "on_end",
+     "clear",
+     "is_anonymous",
+     "is_web_session",
+     "create_expiration_dt",
+     "utc_now",
+     "get_safe_return_url",
+     "generate_uuid",
+     "from_session",
+     "is_organization",
+     "is_user",
+     "roles_with_permission",
+     "decode_unsafe",
+     "get_accessible_org_ids",
+     "get_user_org_ids",
+     "select_accessible_org_ids"
+    ],
+    "laneLabels": {
+     "test": {
+      "name": "Merchant member",
+      "sub": "the recorded test"
+     }
+    },
+    "title": "After the change (HEAD 75e7d3979, PR 14577)",
+    "subtitle": "The permission check runs once, before the member is removed. The callback inserts the row anyway.",
+    "pageTitle": "Polar HEAD",
+    "steps": [
+     {
+      "at": "assert_organization_permission",
+      "heading": "1 \u00b7 Member starts the bot install: permission checked"
+     },
+     {
+      "at": "sql:DELETE FROM user_organizations",
+      "heading": "2 \u00b7 Member removed from the organization"
+     },
+     {
+      "at": "get_decoded_token_state",
+      "heading": "3 \u00b7 Discord callback: token decoded"
+     },
+     {
+      "at": "create_if_absent",
+      "heading": "4 \u00b7 Server recorded for the organization"
+     }
+    ],
+    "notes": [
+     {
+      "end": "create_if_absent",
+      "kind": "error",
+      "heading": "callback: no permission check",
+      "lines": [
+       "Between decoding the token and this INSERT",
+       "nothing reads user_organizations again."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

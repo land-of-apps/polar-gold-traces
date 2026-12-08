@@ -1,0 +1,59 @@
+{
+ "hide": [
+  "should_sample",
+  "on_start",
+  "set",
+  "get_route_handler",
+  "send",
+  "_scrubbing_callback",
+  "on_end",
+  "clear",
+  "is_anonymous",
+  "is_web_session",
+  "create_expiration_dt",
+  "utc_now",
+  "get_safe_return_url",
+  "generate_uuid",
+  "from_session",
+  "is_organization",
+  "is_user",
+  "roles_with_permission",
+  "decode_unsafe",
+  "get_accessible_org_ids",
+  "get_user_org_ids",
+  "select_accessible_org_ids"
+ ],
+ "laneLabels": {
+  "test": {
+   "name": "Merchant member",
+   "sub": "the recorded test"
+  }
+ },
+ "title": "Before the change (BASE 6252799c6)",
+ "subtitle": "Authorize, member removed, callback: nothing is recorded for the organization.",
+ "pageTitle": "Polar BASE",
+ "steps": [
+  {
+   "at": "encode#1",
+   "heading": "1 \u00b7 Member starts the bot install"
+  },
+  {
+   "at": "sql:DELETE FROM user_organizations",
+   "heading": "2 \u00b7 Member removed from the organization"
+  },
+  {
+   "at": "get_decoded_token_state",
+   "heading": "3 \u00b7 Discord callback"
+  }
+ ],
+ "notes": [
+  {
+   "end": "add_query_parameters",
+   "kind": "ok",
+   "lines": [
+    "Redirect; no INSERT, nothing recorded",
+    "for the organization."
+   ]
+  }
+ ]
+}

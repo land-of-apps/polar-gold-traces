@@ -1,6 +1,37 @@
 # polar: the Discord bot callback trusts a fifteen-minute-old permission check
 
-    track          novel, HEAD introduced it; still on upstream main when reviewed
+<!-- cover:start -->
+## At a glance
+
+PR 14577 made the Discord bot install check the merchant's permission, then record the Discord server for their organization when Discord sends them back. The callback trusts the check made up to fifteen minutes earlier, so someone removed from the organization in between still attaches a Discord server to it. **Access control, web requests, SQL.** Novel, low severity; still on upstream main when reviewed.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the change** (BASE `6252799c6`): the bot install records nothing, so a member removed mid-flow attaches nothing.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the change** (HEAD `75e7d3979`, PR 14577): the permission check runs at authorize only. After the member is removed, the callback still inserts the `discord_guild_connections` row.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, HEAD introduced it; still on upstream main when reviewed
     upstream       polarsource/polar
     what it is     Payments and billing platform for developers: a FastAPI API over PostgreSQL with Redis
                    and S3, Dramatiq workers, a Next.js dashboard; Discord is one of the benefit

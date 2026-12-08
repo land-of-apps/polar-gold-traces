@@ -1,6 +1,37 @@
 # polar: OAuth state tokens signed with the JWKS key
 
-    track          novel, HEAD introduced it (low, design and cost findings); blind review of a feature PR
+<!-- cover:start -->
+## At a glance
+
+PR 14596 moved OAuth state tokens (the token that remembers who is connecting Slack, Discord or GitHub) from signing with the app secret to the platform's published JWKS key, held in Amazon KMS in production. Two low findings: every connect flow now starts with a network call to the key service, and state tokens share the identity-token key, so the two cannot be rotated separately. **Cryptography, web requests (KMS).** Novel, low.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the change** (BASE `822463c150`): the state token is encoded and signed locally with the application secret.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the change** (HEAD `255148e1aa`, PR 14596): `encode` now asks for the platform signer and signs with the JWKS key: in production, a KMS call per token.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, HEAD introduced it (low, design and cost findings); blind review of a feature PR
     upstream       polarsource/polar
     what it is     payment and merchant of record platform: a FastAPI server over PostgreSQL,
                    with OAuth2 as a provider, OAuth clients for Slack, Discord and GitHub, a

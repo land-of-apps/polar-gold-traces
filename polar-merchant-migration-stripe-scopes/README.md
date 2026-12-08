@@ -1,6 +1,37 @@
 # polar: the Stripe key check for a merchant migration
 
-    track          novel, latent on BASE and unchanged by HEAD; blind review of a feature PR
+<!-- cover:start -->
+## At a glance
+
+Polar refuses to migrate a Stripe platform (an account with Connect accounts under it). If the merchant's restricted key cannot list Connect accounts, the check reads "refused" as "none" and records the migration with HTTP 201. PR 14558 improved the key check but does not close this. **Web requests (Stripe), SQL, resiliency.** Novel, medium; latent on both commits.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the change** (BASE `d36ddec10`): the Connect list is refused, read as none, and the migration is inserted.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the change** (HEAD `5dc0e9f23f`, PR 14558): the new account read runs, but the Connect list is still read the same way and the migration is still inserted.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, latent on BASE and unchanged by HEAD; blind review of a feature PR
     upstream       polarsource/polar
     what it is     payment and merchant of record platform: a FastAPI server over PostgreSQL,
                    with subscriptions, orders, a customer portal, a background worker and a

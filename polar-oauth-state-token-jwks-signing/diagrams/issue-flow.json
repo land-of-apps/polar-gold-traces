@@ -1,0 +1,37 @@
+{
+ "title": "What changes, and what it costs",
+ "steps": [
+  {
+   "title": "A merchant clicks \"Connect Slack\"",
+   "sub": "Polar issues a short-lived state token before sending them to Slack"
+  },
+  {
+   "title": "Before: signed with the app secret (HS256)",
+   "sub": "Local, cannot fail",
+   "tone": "good"
+  },
+  {
+   "title": "After PR 14596: signed with the published JWKS key (RS256)",
+   "sub": "In production the private key lives in Amazon KMS: one network call per token",
+   "tone": "bad"
+  },
+  {
+   "title": "Same signer and key id as the identity tokens",
+   "sub": "Only a type claim tells a state token from an identity token",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the merchant sees",
+  "value": "Connect works",
+  "sub": "Verifies against the published key",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "New failure point and shared key",
+  "sub": "KMS outage breaks every connect flow (about 24 s to error); keys can't rotate separately",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test test_kms_calls_per_issued_token_in_a_hosted_environment on BASE 822463c150 and HEAD 255148e1aa (PR 14596). Timeouts are read from the source, not measured."
+}
