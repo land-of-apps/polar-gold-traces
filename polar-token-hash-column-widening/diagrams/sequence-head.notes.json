@@ -25,6 +25,8 @@
  ],
  "hide": [
   "_build_postgres_dsn",
+  "_build_postgres_dsn#1",
+  "_build_postgres_dsn#2",
   "sql:\n            CREATE OR REPLACE FUNCTION public.customers_search_vector_update()\n            RETURNS trigger AS $$\n            BEGIN\n                NEW.search_vector :=\n                    setweight(to_tsvector(?, coalesce(NEW.name, ?)), ?) ||\n                    setweight(to_tsvector(?, coalesce(NEW.email, ?)), ?) ||\n                    setweight(to_tsvector(?, coalesce(\n                        regexp_replace(NEW.email, ?, ?, ?), ?\n                    )), ?);\n                RETURN NEW;\n            END\n            $$ LANGUAGE plpgsql;\n            ",
   "sql:\n        UPDATE custom_fields\n        SET properties = properties - ?\n        WHERE type = ?\n          AND jsonb_typeof(properties->?) = ?\n          AND (\n              (properties->>?)::numeric < ?\n              OR (properties->>?)::numeric > ?\n          )\n        ",
   "sql:\n        UPDATE organization_sso_connections\n        SET configuration = configuration || ?::jsonb\n        WHERE NOT configuration ? ?\n        ",
@@ -792,6 +794,16 @@
   "sql:UPDATE organizations SET embed_hosts = ? WHERE embed_hosts IS ?",
   "sql:UPDATE organizations SET sso_enforced = ? WHERE sso_enforced IS ?",
   "sql:UPDATE subscriptions SET pause_at_period_end = ? WHERE pause_at_period_end IS ?",
-  "token_bytes"
- ]
+  "token_bytes",
+  "token_bytes#1",
+  "token_bytes#2",
+  "token_bytes#3",
+  "token_bytes#4"
+ ],
+ "laneLabels": {
+  "package:polar/config": {
+   "sub": "Settings"
+  }
+ },
+ "expand": []
 }

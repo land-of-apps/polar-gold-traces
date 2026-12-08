@@ -88,11 +88,11 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 </style>
 </head>
 <body>
-<main style="max-width:746px">
+<main style="max-width:1310px">
   <h1>After the change (HEAD 255148e1aa, PR 14596)</h1>
   <p class="sub">encode now fetches the platform signer: in production, one KMS call per state token.</p>
   <div class="card diagram">
-<svg viewBox="0 0 686 424" role="img" aria-label="After the change (HEAD 255148e1aa, PR 14596)">
+<svg viewBox="0 0 1250 428" role="img" aria-label="After the change (HEAD 255148e1aa, PR 14596)">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -106,35 +106,42 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
 <text x="80" y="28" class="t-head">test</text>
 <text x="80" y="43" class="t-headsub ">the recorded test</text>
-<line x1="80" y1="50" x2="80" y2="394" class="lifeline"/>
+<line x1="80" y1="50" x2="80" y2="398" class="lifeline"/>
 <rect x="200" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="270" y="35" class="t-head">kit</text>
-<line x1="270" y1="50" x2="270" y2="394" class="lifeline"/>
+<text x="270" y="28" class="t-head">service</text>
+<text x="270" y="43" class="t-headsub ">SlackAppService</text>
+<line x1="270" y1="50" x2="270" y2="398" class="lifeline"/>
 <rect x="390" y="10" width="140" height="40" rx="7" class="head"/>
-<text x="460" y="35" class="t-head">service</text>
-<line x1="460" y1="50" x2="460" y2="394" class="lifeline"/>
-<rect x="454" y="112" width="12" height="14" class="act act-call"/>
-<rect x="264" y="152" width="12" height="14" class="act act-call"/>
-<rect x="264" y="218" width="12" height="14" class="act act-call"/>
-<rect x="270" y="288" width="12" height="78" class="act act-call"/>
-<rect x="264" y="258" width="12" height="114" class="act act-call"/>
+<text x="460" y="35" class="t-head">jwt</text>
+<line x1="460" y1="50" x2="460" y2="398" class="lifeline"/>
+<rect x="580" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="650" y="35" class="t-head">signer</text>
+<line x1="650" y1="50" x2="650" y2="398" class="lifeline"/>
+<rect x="770" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="840" y="35" class="t-head">KMSSigner</text>
+<line x1="840" y1="50" x2="840" y2="398" class="lifeline"/>
+<rect x="264" y="112" width="12" height="14" class="act act-call"/>
+<rect x="454" y="152" width="12" height="14" class="act act-call"/>
+<rect x="644" y="218" width="12" height="14" class="act act-call"/>
+<rect x="834" y="292" width="12" height="78" class="act act-call"/>
+<rect x="644" y="258" width="12" height="118" class="act act-call"/>
 <text x="10" y="78" class="t-step">Merchant starts a connect flow</text>
-<text x="270" y="104" text-anchor="middle" class="t-label mono c-call">build_authorize_url()</text>
-<line x1="86" y1="112" x2="453" y2="112" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="144" text-anchor="middle" class="t-label mono c-call">encode()</text>
-<line x1="86" y1="152" x2="263" y2="152" class="s-call" marker-end="url(#m-call)"/>
+<text x="175" y="104" text-anchor="middle" class="t-label mono c-call">build_authorize_url()</text>
+<line x1="86" y1="112" x2="263" y2="112" class="s-call" marker-end="url(#m-call)"/>
+<text x="270" y="144" text-anchor="middle" class="t-label mono c-call">encode()</text>
+<line x1="86" y1="152" x2="453" y2="152" class="s-call" marker-end="url(#m-call)"/>
 <text x="10" y="184" class="t-step">New: platform signer</text>
-<text x="175" y="210" text-anchor="middle" class="t-label mono c-call">get_signer()</text>
-<line x1="86" y1="218" x2="263" y2="218" class="s-call" marker-end="url(#m-call)"/>
-<text x="175" y="250" text-anchor="middle" class="t-label mono c-call">sign_jws()</text>
-<line x1="86" y1="258" x2="263" y2="258" class="s-call" marker-end="url(#m-call)"/>
-<path d="M276,278 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
-<text x="324" y="291" class="t-label mono">sign()</text>
-<rect x="292" y="300" width="383.09999999999997" height="60" rx="7" class="note note-error"/>
-<text x="304" y="318" class="t-note c-error bold">kit/jwt.py sign_jws (HEAD)</text>
-<text x="304" y="334" class="t-note c-error">RS256 with the JWKS key, same key id as identity tokens</text>
-<text x="304" y="350" class="t-note c-error">Hosted: KMS call, 3 s connect / 5 s read, up to 3 retries</text>
-<text x="343" y="416" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+<text x="365" y="210" text-anchor="middle" class="t-label mono c-call">get_signer()</text>
+<line x1="86" y1="218" x2="643" y2="218" class="s-call" marker-end="url(#m-call)"/>
+<text x="365" y="250" text-anchor="middle" class="t-label mono c-call">sign_jws()</text>
+<line x1="86" y1="258" x2="643" y2="258" class="s-call" marker-end="url(#m-call)"/>
+<text x="745" y="284" text-anchor="middle" class="t-label mono c-call">sign()</text>
+<line x1="656" y1="292" x2="833" y2="292" class="s-call" marker-end="url(#m-call)"/>
+<rect x="856" y="304" width="383.09999999999997" height="60" rx="7" class="note note-error"/>
+<text x="868" y="322" class="t-note c-error bold">kit/jwt.py sign_jws (HEAD)</text>
+<text x="868" y="338" class="t-note c-error">RS256 with the JWKS key, same key id as identity tokens</text>
+<text x="868" y="354" class="t-note c-error">Hosted: KMS call, 3 s connect / 5 s read, up to 3 retries</text>
+<text x="625" y="420" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span></div>
   </div>
